@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Properties</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body class="bg-gray-100" x-data="{ openModal: null }">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow py-4">
+    <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold text-blue-600">Real Estate</a>
+      <div class="space-x-6">
+        <a href="rent.html" class="hover:text-blue-500">Rent</a>
+        <a href="purchase.html" class="hover:text-blue-500">Purchase</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="max-w-6xl mx-auto px-6 py-10">
+    <h1 class="text-3xl font-bold mb-8">Available Properties</h1>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- CARD 1 -->
+      <div @click="openModal = 1" class="bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=800&q=80" 
+             class="w-full h-56 object-cover">
+        <div class="p-4 space-y-2">
+          <p class="text-blue-600 font-bold text-xl">₹55,00,000</p>
+          <p class="text-gray-700">3 BHK · 3 Baths · 1450 sqft</p>
+          <p class="text-gray-600">Delhi, Saket</p>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div @click="openModal = 2" class="bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1600585154236-9a0e39e3b9e7?auto=format&fit=crop&w=800&q=80" 
+             class="w-full h-56 object-cover">
+        <div class="p-4 space-y-2">
+          <p class="text-blue-600 font-bold text-xl">₹75,00,000</p>
+          <p class="text-gray-700">4 BHK · 4 Baths · 2000 sqft</p>
+          <p class="text-gray-600">Gurgaon, Sector 56</p>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div @click="openModal = 3" class="bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1600585154340-9a0e39e3b9e7?auto=format&fit=crop&w=800&q=80" 
+             class="w-full h-56 object-cover">
+        <div class="p-4 space-y-2">
+          <p class="text-blue-600 font-bold text-xl">₹35,00,000</p>
+          <p class="text-gray-700">2 BHK · 2 Baths · 950 sqft</p>
+          <p class="text-gray-600">Noida, Sector 18</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ======================= MODALS ======================= -->
+
+  <!-- Modal 1 -->
+  <div x-show="openModal === 1" x-transition 
+       class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
+       style="display:none;">
+    <div class="bg-white max-w-5xl w-full rounded-xl overflow-y-auto max-h-[90vh] shadow-2xl relative">
+      
+      <!-- Close Btn -->
+      <button @click="openModal = null" class="absolute top-4 right-4 bg-gray-800 text-white px-3 py-1 rounded-full">✕</button>
+
+      <!-- Images -->
+      <div class="grid grid-cols-2 gap-2">
+        <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=800&q=80" class="w-full h-72 object-cover col-span-2 rounded-t-xl">
+        <img src="https://images.unsplash.com/photo-1599423300746-b62533397364?auto=format&fit=crop&w=800&q=80" class="h-40 object-cover">
+        <img src="https://images.unsplash.com/photo-1600585154236-9a0e39e3b9e7?auto=format&fit=crop&w=800&q=80" class="h-40 object-cover">
+      </div>
+
+      <!-- Content -->
+      <div class="p-6 space-y-8">
+        
+        <!-- Price + Overview -->
+        <div>
+          <h2 class="text-3xl font-bold text-blue-600">₹55,00,000</h2>
+          <p class="text-gray-700 mt-2">3 BHK · 3 Baths · 1450 sqft</p>
+          <p class="text-gray-600">Delhi, Saket</p>
+        </div>
+
+        <!-- Property Overview -->
+        <div>
+          <h3 class="text-2xl font-semibold mb-3">Property Overview</h3>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-gray-700">
+            <p><strong>3</strong> Beds</p>
+            <p><strong>3</strong> Baths</p>
+            <p><strong>1450</strong> Sqft</p>
+            <p><strong>Apartment</strong> Type</p>
+          </div>
+        </div>
+
+        <!-- Price History -->
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Price History</h3>
+          <table class="w-full text-left border">
+            <thead class="bg-gray-100">
+              <tr><th class="p-2">Date</th><th class="p-2">Event</th><th class="p-2">Price</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="p-2">Jan 2025</td><td class="p-2">Listed</td><td class="p-2">₹55,00,000</td></tr>
+              <tr class="border-t"><td class="p-2">Dec 2024</td><td class="p-2">Reduced</td><td class="p-2">₹52,00,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tax History -->
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Tax History</h3>
+          <table class="w-full text-left border">
+            <thead class="bg-gray-100">
+              <tr><th class="p-2">Year</th><th class="p-2">Taxes</th><th class="p-2">Assessment</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="p-2">2024</td><td class="p-2">₹50,000</td><td class="p-2">₹48,00,000</td></tr>
+              <tr class="border-t"><td class="p-2">2023</td><td class="p-2">₹47,000</td><td class="p-2">₹46,00,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Features -->
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Features & Services</h3>
+          <ul class="grid grid-cols-2 gap-2 list-disc ml-6 text-gray-700">
+            <li>Heating: Central</li>
+            <li>Cooling: Split AC</li>
+            <li>Flooring: Marble</li>
+            <li>Parking: 1 Covered</li>
+            <li>Year Built: 2018</li>
+            <li>Security: 24/7</li>
+          </ul>
+        </div>
+
+        <!-- Map -->
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Location</h3>
+          <img src="https://maps.googleapis.com/maps/api/staticmap?center=Delhi,Saket&zoom=14&size=800x400&key=YOUR_API_KEY" 
+               class="w-full rounded-lg" alt="Map">
+        </div>
+
+        <!-- Contact -->
+        <div class="text-center">
+          <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold">
+            Contact Agent
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2 & 3 bhi isi tarah bana lo (bas data alag rakhna) -->
+
+</body>
+</html>

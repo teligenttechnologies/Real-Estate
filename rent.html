@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rent Properties</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+</head>
+<body class="bg-gray-100" x-data="{ openModal: null }">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow py-4">
+    <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold text-blue-600">Real Estate</a>
+      <div class="space-x-6">
+        <a href="rent.html" class="text-blue-600 font-semibold">Rent</a>
+        <a href="purchase.html" class="hover:text-blue-500">Purchase</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Page Content -->
+  <div class="max-w-6xl mx-auto px-6 py-10">
+    <h1 class="text-3xl font-bold mb-8">Available Rental Properties</h1>
+
+    <div class="grid md:grid-cols-3 gap-6">
+
+      <!-- CARD 1 -->
+      <div @click="openModal = 1" class="bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1600585154340-9a0e39e3b9e7?auto=format&fit=crop&w=800&q=80"
+             class="w-full h-56 object-cover">
+        <div class="p-4 space-y-2">
+          <p class="text-blue-600 font-bold text-xl">₹25,000/month</p>
+          <p class="text-gray-700">2 BHK · 2 Baths · 1100 sqft</p>
+          <p class="text-gray-600">Delhi, Hauz Khas</p>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div @click="openModal = 2" class="bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1599423300746-b62533397364?auto=format&fit=crop&w=800&q=80"
+             class="w-full h-56 object-cover">
+        <div class="p-4 space-y-2">
+          <p class="text-blue-600 font-bold text-xl">₹35,000/month</p>
+          <p class="text-gray-700">3 BHK · 3 Baths · 1500 sqft</p>
+          <p class="text-gray-600">Gurgaon, DLF Phase 3</p>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div @click="openModal = 3" class="bg-white rounded-xl shadow-lg overflow-hidden cursor-pointer hover:shadow-2xl transition">
+        <img src="https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=800&q=80"
+             class="w-full h-56 object-cover">
+        <div class="p-4 space-y-2">
+          <p class="text-blue-600 font-bold text-xl">₹18,000/month</p>
+          <p class="text-gray-700">1 BHK · 1 Bath · 700 sqft</p>
+          <p class="text-gray-600">Noida, Sector 62</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ======================= MODALS ======================= -->
+
+  <!-- Modal 1 -->
+  <div x-show="openModal === 1" x-transition 
+       class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
+       style="display:none;">
+    <div class="bg-white max-w-5xl w-full rounded-2xl overflow-y-auto max-h-[90vh] shadow-2xl relative">
+
+      <!-- Close Btn -->
+      <button @click="openModal = null" class="absolute top-4 right-4 bg-gray-900 text-white px-3 py-1 rounded-full">✕</button>
+
+      <!-- Images -->
+      <div class="grid grid-cols-2 gap-2">
+        <img src="https://images.unsplash.com/photo-1600585154340-9a0e39e3b9e7?auto=format&fit=crop&w=800&q=80" class="w-full h-72 object-cover col-span-2 rounded-t-xl">
+        <img src="https://images.unsplash.com/photo-1600585154236-9a0e39e3b9e7?auto=format&fit=crop&w=800&q=80" class="h-40 object-cover">
+        <img src="https://images.unsplash.com/photo-1599423300746-b62533397364?auto=format&fit=crop&w=800&q=80" class="h-40 object-cover">
+      </div>
+
+      <!-- Content -->
+      <div class="p-6 space-y-8">
+        
+        <!-- Price + Overview -->
+        <div>
+          <h2 class="text-3xl font-bold text-blue-600">₹25,000/month</h2>
+          <p class="text-gray-700 mt-2">2 BHK · 2 Baths · 1100 sqft</p>
+          <p class="text-gray-600">Delhi, Hauz Khas</p>
+        </div>
+
+        <!-- Lease Terms -->
+        <div>
+          <h3 class="text-2xl font-semibold mb-3">Lease Terms</h3>
+          <ul class="list-disc ml-6 text-gray-700 space-y-1">
+            <li>Minimum Lease: 11 months</li>
+            <li>Security Deposit: 2 months rent</li>
+            <li>Pets Allowed: Yes</li>
+          </ul>
+        </div>
+
+        <!-- Rent History -->
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Rent History</h3>
+          <table class="w-full text-left border">
+            <thead class="bg-gray-100">
+              <tr><th class="p-2">Date</th><th class="p-2">Event</th><th class="p-2">Rent</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="p-2">Jan 2025</td><td class="p-2">Listed</td><td class="p-2">₹25,000</td></tr>
+              <tr class="border-t"><td class="p-2">Nov 2024</td><td class="p-2">Reduced</td><td class="p-2">₹24,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Features -->
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Features & Amenities</h3>
+          <ul class="grid grid-cols-2 gap-2 list-disc ml-6 text-gray-700">
+            <li>Furnished</li>
+            <li>Parking Available</li>
+            <li>24x7 Water Supply</li>
+            <li>Power Backup</li>
+            <li>Security: CCTV</li>
+            <li>Balcony</li>
+          </ul>
+        </div>
+
+        <!-- Map -->
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Location</h3>
+          <img src="https://maps.googleapis.com/maps/api/staticmap?center=Delhi,Hauz+Khas&zoom=14&size=800x400&key=YOUR_API_KEY" 
+               class="w-full rounded-lg" alt="Map">
+        </div>
+
+        <!-- Contact -->
+        <div class="text-center">
+          <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold">
+            Contact Owner
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2 & 3 bhi isi tarah bana lo bas data change karna hai -->
+   <!-- Modal 1 -->
+  <div x-show="openModal === 2" x-transition 
+       class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
+       style="display:none;">
+    <div class="bg-white max-w-5xl w-full rounded-2xl overflow-y-auto max-h-[90vh] shadow-2xl relative">
+
+      <!-- Close Btn -->
+      <button @click="openModal = null" class="absolute top-4 right-4 bg-gray-900 text-white px-3 py-1 rounded-full">✕</button>
+
+      <!-- Images -->
+      <div class="grid grid-cols-2 gap-2">
+        <img src="https://images.unsplash.com/photo-1600585154340-9a0e39e3b9e7?auto=format&fit=crop&w=800&q=80" class="w-full h-72 object-cover col-span-2 rounded-t-xl">
+        <img src="https://images.unsplash.com/photo-1600585154236-9a0e39e3b9e7?auto=format&fit=crop&w=800&q=80" class="h-40 object-cover">
+        <img src="https://images.unsplash.com/photo-1599423300746-b62533397364?auto=format&fit=crop&w=800&q=80" class="h-40 object-cover">
+      </div>
+
+      <!-- Content -->
+      <div class="p-6 space-y-8">
+        
+        <!-- Price + Overview -->
+        <div>
+          <h2 class="text-3xl font-bold text-blue-600">₹25,000/month</h2>
+          <p class="text-gray-700 mt-2">2 BHK · 2 Baths · 1100 sqft</p>
+          <p class="text-gray-600">Delhi, Hauz Khas</p>
+        </div>
+
+        <!-- Lease Terms -->
+        <div>
+          <h3 class="text-2xl font-semibold mb-3">Lease Terms</h3>
+          <ul class="list-disc ml-6 text-gray-700 space-y-1">
+            <li>Minimum Lease: 11 months</li>
+            <li>Security Deposit: 2 months rent</li>
+            <li>Pets Allowed: Yes</li>
+          </ul>
+        </div>
+
+        <!-- Rent History -->
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Rent History</h3>
+          <table class="w-full text-left border">
+            <thead class="bg-gray-100">
+              <tr><th class="p-2">Date</th><th class="p-2">Event</th><th class="p-2">Rent</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="p-2">Jan 2025</td><td class="p-2">Listed</td><td class="p-2">₹25,000</td></tr>
+              <tr class="border-t"><td class="p-2">Nov 2024</td><td class="p-2">Reduced</td><td class="p-2">₹24,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Features -->
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Features & Amenities</h3>
+          <ul class="grid grid-cols-2 gap-2 list-disc ml-6 text-gray-700">
+            <li>Furnished</li>
+            <li>Parking Available</li>
+            <li>24x7 Water Supply</li>
+            <li>Power Backup</li>
+            <li>Security: CCTV</li>
+            <li>Balcony</li>
+          </ul>
+        </div>
+
+        <!-- Map -->
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Location</h3>
+          <img src="https://maps.googleapis.com/maps/api/staticmap?center=Delhi,Hauz+Khas&zoom=14&size=800x400&key=YOUR_API_KEY" 
+               class="w-full rounded-lg" alt="Map">
+        </div>
+
+        <!-- Contact -->
+        <div class="text-center">
+          <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold">
+            Contact Owner
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 1 -->
+  <div x-show="openModal === 3" x-transition 
+       class="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4"
+       style="display:none;">
+    <div class="bg-white max-w-5xl w-full rounded-2xl overflow-y-auto max-h-[90vh] shadow-2xl relative">
+
+      <!-- Close Btn -->
+      <button @click="openModal = null" class="absolute top-4 right-4 bg-gray-900 text-white px-3 py-1 rounded-full">✕</button>
+
+      <!-- Images -->
+      <div class="grid grid-cols-2 gap-2">
+        <img src="https://images.unsplash.com/photo-1600585154340-9a0e39e3b9e7?auto=format&fit=crop&w=800&q=80" class="w-full h-72 object-cover col-span-2 rounded-t-xl">
+        <img src="https://images.unsplash.com/photo-1600585154236-9a0e39e3b9e7?auto=format&fit=crop&w=800&q=80" class="h-40 object-cover">
+        <img src="https://images.unsplash.com/photo-1599423300746-b62533397364?auto=format&fit=crop&w=800&q=80" class="h-40 object-cover">
+      </div>
+
+      <!-- Content -->
+      <div class="p-6 space-y-8">
+        
+        <!-- Price + Overview -->
+        <div>
+          <h2 class="text-3xl font-bold text-blue-600">₹25,000/month</h2>
+          <p class="text-gray-700 mt-2">2 BHK · 2 Baths · 1100 sqft</p>
+          <p class="text-gray-600">Delhi, Hauz Khas</p>
+        </div>
+
+        <!-- Lease Terms -->
+        <div>
+          <h3 class="text-2xl font-semibold mb-3">Lease Terms</h3>
+          <ul class="list-disc ml-6 text-gray-700 space-y-1">
+            <li>Minimum Lease: 11 months</li>
+            <li>Security Deposit: 2 months rent</li>
+            <li>Pets Allowed: Yes</li>
+          </ul>
+        </div>
+
+        <!-- Rent History -->
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Rent History</h3>
+          <table class="w-full text-left border">
+            <thead class="bg-gray-100">
+              <tr><th class="p-2">Date</th><th class="p-2">Event</th><th class="p-2">Rent</th></tr>
+            </thead>
+            <tbody>
+              <tr class="border-t"><td class="p-2">Jan 2025</td><td class="p-2">Listed</td><td class="p-2">₹25,000</td></tr>
+              <tr class="border-t"><td class="p-2">Nov 2024</td><td class="p-2">Reduced</td><td class="p-2">₹24,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Features -->
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Features & Amenities</h3>
+          <ul class="grid grid-cols-2 gap-2 list-disc ml-6 text-gray-700">
+            <li>Furnished</li>
+            <li>Parking Available</li>
+            <li>24x7 Water Supply</li>
+            <li>Power Backup</li>
+            <li>Security: CCTV</li>
+            <li>Balcony</li>
+          </ul>
+        </div>
+
+        <!-- Map -->
+        <div>
+          <h3 class="text-xl font-semibold mb-2">Location</h3>
+          <img src="https://maps.googleapis.com/maps/api/staticmap?center=Delhi,Hauz+Khas&zoom=14&size=800x400&key=YOUR_API_KEY" 
+               class="w-full rounded-lg" alt="Map">
+        </div>
+
+        <!-- Contact -->
+        <div class="text-center">
+          <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold">
+            Contact Owner
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
